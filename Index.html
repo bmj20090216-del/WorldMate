@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Mate | 영어 단어 학습</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#748099;--line:#e8edf5;--blue:#536dfe;--blue2:#eef0ff;--green:#159b72;--red:#df5b69;--shadow:0 14px 40px rgba(30,45,90,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:28px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px}.logo{width:42px;height:42px;border-radius:14px;background:var(--blue);color:white;display:grid;place-items:center;font-size:21px}.tag{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;background:#e9edf6;padding:5px;border-radius:14px;width:max-content;margin-bottom:22px}.tab{border:0;background:transparent;padding:10px 17px;border-radius:10px;color:#68738b;font-weight:700;cursor:pointer}.tab.active{background:white;color:var(--blue);box-shadow:0 2px 8px #17203312}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:var(--shadow)}.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}.question{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.word{font-size:clamp(34px,6vw,52px);font-weight:850;letter-spacing:-1.5px;margin:14px 0 6px}.hint{color:var(--muted);font-size:14px}.answer-row{display:flex;gap:9px;margin-top:20px}.answer-row input,.field input,.search{min-width:0;width:100%;border:1px solid var(--line);background:#fbfcff;border-radius:12px;padding:14px 15px;font-size:15px;outline:none}.answer-row input:focus,.field input:focus,.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #536dfe18}button.primary{border:0;background:var(--blue);color:white;padding:13px 20px;border-radius:12px;font-weight:800;cursor:pointer;white-space:nowrap}button.secondary{border:1px solid var(--line);background:white;color:var(--ink);padding:11px 15px;border-radius:11px;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.feedback{min-height:28px;margin-top:13px;font-weight:750}.good{color:var(--green)}.bad{color:var(--red)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#f8f9fd;border-radius:15px;padding:15px}.stat b{display:block;font-size:25px;margin-top:5px}.stat span{font-size:12px;color:var(--muted);font-weight:700}.side-title{font-weight:800;margin:0 0 17px}.progress{height:8px;background:#edf0f7;border-radius:20px;overflow:hidden;margin:10px 0 18px}.progress i{display:block;height:100%;background:var(--blue);width:0;transition:width .25s}.side-note{font-size:13px;color:var(--muted);line-height:1.65}.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:15px}.toolbar .search{flex:1}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px}table{width:100%;border-collapse:collapse;min-width:470px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted);font-size:12px;background:#fafbfe}tr:last-child td{border-bottom:0}.en{font-weight:800}.empty{text-align:center;color:var(--muted);padding:35px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:800;margin:0 0 7px}.field.full{grid-column:1/-1}.form-actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}.footer{text-align:center;color:#9aa3b5;font-size:12px;margin-top:28px}
+@media(max-width:760px){.wrap{padding:20px 14px 40px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.tag{display:none}.card{padding:20px}.tabs{width:100%}.tab{flex:1;padding:10px 7px}.answer-row{flex-direction:column}.stats{gap:7px}.stat{padding:12px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">W</div><div>Word Mate<div class="tag">매일 조금씩, 확실하게 내 것으로</div></div></div><div class="tag">ENGLISH VOCABULARY TRAINER</div></header>
+<nav class="tabs"><button class="tab active" data-tab="quiz">단어 퀴즈</button><button class="tab" data-tab="list">단어장</button><button class="tab" data-tab="manage">단어 관리</button></nav>
+<section class="panel active" id="quiz">
+<div class="grid">
+<div class="card">
+<div class="question"><div class="eyebrow">오늘의 단어</div><div class="word" id="word">준비 중</div><div class="hint" id="countHint">단어를 불러오는 중이에요</div></div>
+<div class="answer-row"><input id="answer" placeholder="한국어 뜻을 입력하세요" autocomplete="off"><button class="primary" id="checkBtn">정답 확인</button></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div style="display:flex;justify-content:flex-end"><button class="secondary" id="nextBtn">다음 단어 →</button></div>
+</div>
+<aside class="card"><h3 class="side-title">학습 현황</h3><div class="eyebrow">정답률</div><div style="font-size:34px;font-weight:850;margin-top:5px" id="rate">0%</div><div class="progress"><i id="progress"></i></div><div class="stats"><div class="stat"><span>푼 문제</span><b id="total">0</b></div><div class="stat"><span>정답</span><b class="good" id="correct">0</b></div><div class="stat"><span>오답</span><b class="bad" id="wrong">0</b></div></div><p class="side-note">정답은 단어장에 등록된 뜻과 비교해 확인해요. 여러 뜻이 있다면 쉼표로 구분해 등록할 수 있어요.</p><button class="secondary" id="resetBtn" style="width:100%">학습 기록 초기화</button></aside>
+</div></section>
+<section class="panel" id="list"><div class="card"><div class="toolbar"><input class="search" id="search" placeholder="영어 단어 또는 뜻 검색"><span class="eyebrow" id="wordCount"></span></div><div class="table-wrap"><table><thead><tr><th>영어 단어</th><th>뜻</th><th>예문</th></tr></thead><tbody id="wordRows"></tbody></table></div></div></section>
+<section class="panel" id="manage"><div class="grid"><div class="card"><h3 class="side-title">새 단어 추가</h3><div class="formgrid"><div class="field"><label>영어 단어 *</label><input id="newEn" placeholder="예: curious"></div><div class="field"><label>한국어 뜻 *</label><input id="newKo" placeholder="예: 호기심이 많은"></div><div class="field full"><label>예문 (선택)</label><input id="newEx" placeholder="예: I am curious about space."></div></div><div class="form-actions"><button class="primary" id="addBtn">단어 저장</button><button class="secondary" id="sampleBtn">예시 단어 복원</button></div><p class="side-note">추가한 단어는 현재 브라우저에 저장돼요. 같은 기기·브라우저에서 다시 열면 유지됩니다.</p></div><div class="card"><h3 class="side-title">학습 팁</h3><p class="side-note">① 단어를 보고 뜻을 먼저 떠올려 보세요.<br><br>② 정답을 입력한 뒤 예문까지 소리 내어 읽어 보세요.<br><br>③ 자주 틀리는 단어는 단어장에 예문과 함께 정리해 두세요.</p></div></div></section>
+<div class="footer">Word Mate · 나만의 영어 단어 학습 공간</div>
+</div>
+<script>
+const starter=[
+["abandon","버리다, 포기하다","He had to abandon the plan."],
+["benefit","이익, 혜택; 도움이 되다","Exercise has many health benefits."],
+["curious","호기심이 많은","Children are naturally curious."],
+["efficient","효율적인","We need a more efficient method."],
+["establish","설립하다, 확립하다","They established a new company."],
+[" hesitate","망설이다","Do not hesitate to ask questions."],
+[" opportunity","기회","This is a great opportunity."],
+[" require","요구하다, 필요로 하다","The job requires patience."],
+[" significant","중요한, 상당한","There was a significant change."],
+[" achieve","달성하다, 성취하다","She worked hard to achieve her goal."]
+].map(x=>[x[0].trim(),x[1],x[2]]);
+let words=JSON.parse(localStorage.getItem("wordmate_words")||"null")||starter;
+let current=null,correct=0,wrong=0,answered=false;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("wordmate_words",JSON.stringify(words))}
+function normalize(s){return s.toLowerCase().replace(/\s+/g,"").replace(/[.,!?;:·]/g,"")}
+function pick(){if(!words.length){$("word").textContent="단어가 없어요";$("countHint").textContent="단어 관리에서 추가해 주세요";current=null;return}current=words[Math.floor(Math.random()*words.length)];answered=false;$("word").textContent=current[0];$("countHint").textContent=`전체 ${words.length}개 단어 중 랜덤 출제`;$("answer").value="";$("feedback").textContent="";$("answer").disabled=false;$("checkBtn").disabled=false;$("answer").focus()}
+function stats(){$("total").textContent=correct+wrong;$("correct").textContent=correct;$("wrong").textContent=wrong;let r=correct+wrong?Math.round(correct/(correct+wrong)*100):0;$("rate").textContent=r+"%";$("progress").style.width=r+"%"}
+function check(){if(!current||answered)return;let val=normalize($("answer").value);if(!val){$("feedback").textContent="뜻을 먼저 입력해 주세요.";return}let answers=current[1].split(/[,，;]/).map(normalize);answered=true;if(answers.some(a=>a===val||a.includes(val)&&val.length>=2||val.includes(a)&&a.length>=2)){correct++;$("feedback").textContent="정답이에요! 🎉  "+current[1];$("feedback").className="feedback good"}else{wrong++;$("feedback").textContent="아쉬워요. 정답은 “"+current[1]+"” 입니다.";$("feedback").className="feedback bad"}$("answer").disabled=true;$("checkBtn").disabled=true;stats()}
+function render(){let q=normalize($("search").value||"");let filtered=words.filter(w=>normalize(w[0]).includes(q)||normalize(w[1]).includes(q));$("wordCount").textContent=filtered.length+"개";$("wordRows").innerHTML=filtered.length?filtered.map(w=>`<tr><td class="en">${esc(w[0])}</td><td>${esc(w[1])}</td><td>${esc(w[2]||"—")}</td></tr>`).join(""):`<tr><td colspan="3" class="empty">검색 결과가 없습니다.</td></tr>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active");if(b.dataset.tab==="list")render()});
+$("checkBtn").onclick=check;$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});$("nextBtn").onclick=pick;$("resetBtn").onclick=()=>{correct=wrong=0;stats();pick()};$("search").oninput=render;
+$("addBtn").onclick=()=>{let en=$("newEn").value.trim(),ko=$("newKo").value.trim(),ex=$("newEx").value.trim();if(!en||!ko){alert("영어 단어와 뜻을 입력해 주세요.");return}words.unshift([en,ko,ex]);save();["newEn","newKo","newEx"].forEach(id=>$(id).value="");render();alert("단어를 저장했어요!")};
+$("sampleBtn").onclick=()=>{if(confirm("기본 예시 단어 10개로 단어장을 바꿀까요?")){words=[...starter];save();render();pick()}};
+stats();pick();render();
+</script>
+</body></html>
